@@ -21,6 +21,6 @@ jobs:
       - name: Update personal badges
         run: npx --yes update-my-badges "$GITHUB_USER"
         env:
-          GITHUB_TOKEN: ${{ secrets.MY_BADGES_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_USER: ${{ github.repository_owner }}
           GITHUB_REPO: ${{ github.repository }}
