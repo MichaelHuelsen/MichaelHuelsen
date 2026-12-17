@@ -1,18 +1,26 @@
-name: my-badges
+
+name: My Badges - Personal Profile
 
 on:
   workflow_dispatch:
   schedule:
-    - cron: '0 0 1 */3 *'
+    - cron: '0 0 1 * *'
 
 permissions:
   contents: write
 
+concurrency:
+  group: personal-badges
+  cancel-in-progress: false
+
 jobs:
-  my-badges:
+  update-badges:
     runs-on: ubuntu-latest
+
     steps:
-      - name: Update My Badges
-        run: npx update-my-badges ${{github.repository_owner}}
+      - name: Update personal badges
+        run: npx --yes update-my-badges "$GITHUB_USER"
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.MY_BADGES_TOKEN }}
+          GITHUB_USER: ${{ github.repository_owner }}
+          GITHUB_REPO: ${{ github.repository }}
